@@ -1,6 +1,5 @@
-import {read,write,site,defaults,language} from './shared.js'
-const copy={
-  en:{
+import {read,write,site,defaults} from './shared.js'
+const t={
     title:'Which cookies can stay?',desc:'Cookie Cooker answers supported banners for you. Essential cookies stay on. Turn on only the extras you want.',
     active:'Automatically answer banners',optional:'Optional categories',reject:'Decline all extras',
     A:['Site preferences','Remember your language, region and display settings.'],
@@ -16,28 +15,10 @@ const copy={
     rules:'bundled rules',forms:'banners',clicks:'clicks',auto:'Answer on this site',
     custom:'Use separate preferences',options:'All settings',unavailable:'Open a website to set its preferences.',
     globalOff:'Automation is off in settings.',matched:'Interacted with',ready:'Using your general preferences.',local:'Using this site’s preferences.',off:'Paused on this site.'
-  },
-  tr:{
-    title:'Hangi çerezlere izin verilsin?',desc:'Cookie Cooker desteklenen bildirimleri senin yerine yanıtlar. Zorunlu çerezler açık kalır. Diğerlerinden yalnızca istediklerini aç.',
-    active:'Bildirimleri otomatik yanıtla',optional:'İsteğe bağlı çerezler',reject:'Tümünü reddet',
-    A:['Site tercihleri','Dil, bölge ve görünüm seçimlerin hatırlansın.'],
-    B:['Analiz','Ziyaret sayısı ve site kullanımı ölçülsün.'],
-    D:['Cihazda veri saklama ve okuma','Tanımlayıcılar ve diğer veriler cihazına yazılabilsin ve okunabilsin.'],
-    E:['Kişiselleştirilmiş içerik','İçerikler ilgi alanlarına göre seçilsin ve etkileri ölçülsün.'],
-    F:['Reklam','Reklamlar kişiselleştirilsin ve performansları ölçülsün.'],
-    X:['Diğer amaçlar','Sitenin açıkça sınıflandırmadığı kullanımlara izin ver.'],
-    sites:'Site istisnaları',empty:'Bir siteye özel seçim yapmak için o sitedeyken araç çubuğundaki simgeye tıkla.',
-    paused:'Duraklatıldı',specific:'Özel',remove:'Kaldır',reset:'Sayaçları sıfırla',
-    saved:'Bu cihaza kaydedildi. Seçimler sayfa yeniden yüklendiğinde uygulanır.',error:'Kaydedilemedi. Tekrar dene.',
-    privacy:'Tercihler, site istisnaları ve sayaçlar bu tarayıcıda tutulur. Onay işareti, eklentinin bildirimle etkileşime geçtiğini gösterir. Tercihini uygulamak sitenin sorumluluğundadır.',
-    rules:'yerleşik kural',forms:'bildirim',clicks:'tıklama',auto:'Bu sitede yanıtla',
-    custom:'Siteye özel tercihleri kullan',options:'Tüm ayarlar',unavailable:'Site tercihleri için bir web sayfası aç.',
-    globalOff:'Otomatik yanıt ayarlardan kapatıldı.',matched:'İşlem yapılan bildirim',ready:'Genel tercihler kullanılıyor.',local:'Siteye özel tercihler kullanılıyor.',off:'Bu sitede duraklatıldı.'
-  }
 }
 const $=id=>document.getElementById(id)
 const popup=!!$('host')
-let host='',tab,rule='',s,t
+let host='',tab,rule='',s
 function element(tag,text){
   const e=document.createElement(tag)
   if(text)e.textContent=text
@@ -87,11 +68,6 @@ function exceptions(){
 }
 async function render(){
   s=await read()
-  const lang=language(s)
-  document.documentElement.lang=lang
-  t=copy[lang]
-  $('lang').textContent=lang==='tr'?'EN':'TR'
-  $('lang').onclick=()=>save({language:lang==='tr'?'en':'tr'})
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t])
   const local=Object.hasOwn(s.sites,host)?s.sites[host]:{}
   for(const k of Object.keys(defaults)){

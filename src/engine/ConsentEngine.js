@@ -212,7 +212,7 @@ export default class ConsentEngine {
                                 self.numClicks = 0;
 
                                 if (!ConsentEngine.debugValues.skipHideMethod) {
-                                    self.showProgressDialog("Cookie Cooker · " + (ConsentEngine.tr ? "Tercihler uygulanıyor…" : "Applying preferences…"));
+                                    self.showProgressDialog("Cookie Cooker · Applying preferences…");
                                 }
 
                                 self.totalSteps = cmp.getNumSteps();

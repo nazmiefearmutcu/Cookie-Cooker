@@ -5,10 +5,10 @@ const {unzipSync}=require('fflate')
 const http=require('node:http')
 const native=process.argv[2]==='native'
 const target=native?'chrome':(process.argv[2]||'chrome')
-const out=resolve('test-results',native?'native':target)
+const out=resolve('test-results','1.0.2',native?'native':target)
 const ext=resolve(out,'unpacked')
 fs.mkdirSync(ext,{recursive:true})
-for(const [name,data] of Object.entries(unzipSync(fs.readFileSync('dist/Cookie-Cooker-1.0.1-'+target+'.zip')))){
+for(const [name,data] of Object.entries(unzipSync(fs.readFileSync('dist/Cookie-Cooker-1.0.2-'+target+'.zip')))){
   fs.mkdirSync(require('node:path').dirname(resolve(ext,name)),{recursive:true})
   fs.writeFileSync(resolve(ext,name),data)
 }
@@ -19,7 +19,7 @@ const server=http.createServer((req,res)=>{
 async function run(){
   await new Promise(r=>server.listen(0,'127.0.0.1',r))
   const origin='http://127.0.0.1:'+server.address().port
-  const context=await chromium.launchPersistentContext('',{channel:native?'chrome':target==='edge'?'msedge':'chromium',headless:true,ignoreDefaultArgs:native?['--disable-extensions']:[],
+  const context=await chromium.launchPersistentContext('',{locale:'tr-TR',channel:native?'chrome':target==='edge'?'msedge':'chromium',headless:true,ignoreDefaultArgs:native?['--disable-extensions']:[],
     args:native?['--enable-unsafe-extension-debugging','--no-first-run']:['--disable-extensions-except='+ext,'--load-extension='+ext,'--no-first-run'],viewport:{width:1280,height:800}})
   try{
     if(native){
@@ -31,14 +31,12 @@ async function run(){
     const options=await context.newPage()
     await options.goto(base+'options.html')
     await options.waitForSelector('#A',{timeout:5000})
-    if(await options.locator('html').getAttribute('lang')!=='en')await options.click('#lang')
+    assert.equal(await options.locator('#lang').count(),0)
+    await options.locator('h1').waitFor({state:'visible'})
+    assert.equal(await options.locator('h1').innerText(),'Which cookies can stay?')
     await options.locator('html[lang=en]').waitFor({state:'attached'})
     await options.mouse.move(0,0)
     await options.screenshot({path:out+'/settings-en.png'})
-    await options.click('#lang')
-    await options.locator('html[lang=tr]').waitFor({state:'attached'})
-    await options.mouse.move(0,0)
-    await options.screenshot({path:out+'/settings-tr.png'})
     await options.setViewportSize({width:360,height:800})
     assert(await options.evaluate(()=>document.body.scrollWidth<=360))
     await options.screenshot({path:out+'/mobile.png',fullPage:true})
@@ -70,10 +68,12 @@ async function run(){
       const event=context.waitForEvent('page',{timeout:5000})
       await worker.evaluate(()=>chrome.tabs.create({url:'popup.html',active:false}))
       const popup=await event
+      await popup.locator('#options').filter({hasText:'All settings'}).waitFor({timeout:7000})
       await popup.locator('#controls').waitFor({timeout:4000})
       return popup
     }
     let popup=await open()
+    assert.equal(await popup.locator('#options').innerText(),'All settings')
     await popup.click('#custom')
     await popup.click('#A')
     await popup.locator("main").screenshot({path:out+'/popup.png'})

@@ -2,7 +2,7 @@
 
 # Cookie Cooker
 
-Cookie Cooker answers supported cookie prompts in Chrome, Microsoft Edge and Firefox. Choose which of six optional categories to allow once, then pause automation on any site or give it a separate set of preferences. All six categories start off. English and Turkish are built in.
+Cookie Cooker answers supported cookie prompts in Chrome, Microsoft Edge and Firefox. Choose which of six optional categories to allow once, then pause automation on any site or give it a separate set of preferences. All six categories start off.
 
 ![Cookie Cooker settings](store/settings-en.png)
 
@@ -17,15 +17,9 @@ Get the browser-specific ZIP from **Releases** and extract it. In Chrome open `c
 - A check mark records interaction with a banner. Providers can change their forms or ignore a request. Check important choices on the site. This extension does not block network traffic, clear cookies or guarantee compliance.
 - The 202 bundled rules include site-specific variants and helper rules. This is a rule count. Live compatibility varies with location, timing, page markup and site permissions.
 
-## Türkçe
-
-Desteklenen çerez bildirimleri, seçtiğin kategorilere göre yanıtlanır. Başlangıçta isteğe bağlı altı kategori kapalıdır. Araç çubuğundan bir site için farklı seçimler yapabilir veya otomatik yanıtı duraklatabilirsin. Site istisnaları genel kategori ayarlarından önceliklidir. Değişiklikler sayfa yeniden yüklendiğinde uygulanır. Daha önce verilmiş izinleri değiştirmek için sitenin kendi gizlilik ayarlarını kullan.
-
-Chrome veya Edge için sürümler bölümündeki ilgili ZIP dosyasını çıkar. Uzantılar sayfasında geliştirici modunu açıp **Paketlenmemiş öğe yükle** ile manifest.json dosyasının bulunduğu klasörü seç. Firefox'ta imzasız paket yalnızca geçici olarak yüklenebilir.
-
 ## Build and test
 
-Tested on Windows x64 with Node.js 24.19.0 and npm 11.17.0. Install Node.js 24 LTS with npm from https://nodejs.org/en/download and extract the source archive. From its root, run the first two commands to build. The Firefox output is dist/Cookie-Cooker-1.0.1-firefox.zip. All subsequent commands are optional checks.
+Tested on Windows x64 with Node.js 24.19.0 and npm 11.17.0. Install Node.js 24 LTS with npm from https://nodejs.org/en/download and extract the source archive. From its root, run the first two commands to build. The Firefox output is dist/Cookie-Cooker-1.0.2-firefox.zip. All subsequent commands are optional checks.
 
 ```sh
 npm ci --ignore-scripts
@@ -46,4 +40,4 @@ Independent adaptation of the [Consent-O-Matic engine and rules](https://github.
 
 The rules are merged in upstream list order with schema metadata omitted. This edition adjusts Amazon advertising and a hide selector, adds direct rejection shortcuts and guards against explicit all-accept buttons. The toolbar, preferences, local-only storage, counters, artwork and build are specific to Cookie Cooker. Rules ship inside the package and are updated with releases. No remote rule sources or reporting service are used.
 
-[Privacy / Gizlilik](PRIVACY.md) · Use the repository's Issues tab for support. Please leave out private URLs, cookies and account details.
+[Privacy](PRIVACY.md) · Use the repository's Issues tab for support. Please leave out private URLs, cookies and account details.
