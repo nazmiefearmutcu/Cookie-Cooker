@@ -25,7 +25,7 @@ Chrome veya Edge için sürümler bölümündeki ilgili ZIP dosyasını çıkar.
 
 ## Build and test
 
-Use Node.js 24 and npm. Run these commands from the repository root.
+Tested on Windows x64 with Node.js 24.19.0 and npm 11.17.0. Install Node.js 24 LTS with npm from https://nodejs.org/en/download and extract the source archive. From its root, run the first two commands to build. The Firefox output is dist/Cookie-Cooker-1.0.1-firefox.zip. All subsequent commands are optional checks.
 
 ```sh
 npm ci --ignore-scripts

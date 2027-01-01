@@ -8,7 +8,7 @@ const target=native?'chrome':(process.argv[2]||'chrome')
 const out=resolve('test-results',native?'native':target)
 const ext=resolve(out,'unpacked')
 fs.mkdirSync(ext,{recursive:true})
-for(const [name,data] of Object.entries(unzipSync(fs.readFileSync('dist/Cookie-Cooker-1.0.0-'+target+'.zip')))){
+for(const [name,data] of Object.entries(unzipSync(fs.readFileSync('dist/Cookie-Cooker-1.0.1-'+target+'.zip')))){
   fs.mkdirSync(require('node:path').dirname(resolve(ext,name)),{recursive:true})
   fs.writeFileSync(resolve(ext,name),data)
 }

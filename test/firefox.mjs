@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import {unzipSync} from 'fflate'
 const dir=path.resolve('test-results/firefox')
 fs.mkdirSync(dir,{recursive:true})
-for(const [name,bytes] of Object.entries(unzipSync(fs.readFileSync('dist/Cookie-Cooker-1.0.0-firefox.zip')))){
+for(const [name,bytes] of Object.entries(unzipSync(fs.readFileSync('dist/Cookie-Cooker-1.0.1-firefox.zip')))){
   fs.mkdirSync(path.dirname(path.join(dir,name)),{recursive:true})
   fs.writeFileSync(path.join(dir,name),bytes)
 }
