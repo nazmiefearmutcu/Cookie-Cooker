@@ -26,8 +26,10 @@ for (const target of ['chrome','edge','firefox']) {
   }
   if(ff)manifest.browser_specific_settings={gecko:{id:'{24e6635e-0518-485e-8373-2a956f1ba372}',strict_min_version:'142.0',data_collection_permissions:{required:['none']}}}
   add('manifest.json',JSON.stringify(manifest,null,2))
-  const message='Answer supported cookie banners automatically with your preferences. Set separate rules for individual sites.'
-  add('_locales/en/messages.json',JSON.stringify({description:{message}}))
+  for(const [lang,message] of Object.entries({
+    en:'Answer supported cookie banners automatically with your preferences. Set separate rules for individual sites.',
+    tr:'Desteklenen çerez bildirimlerini tercihlerine göre otomatik yanıtla. Her site için ayrı seçim yap.'
+  }))add('_locales/'+lang+'/messages.json',JSON.stringify({description:{message}}))
   for(const icon of Object.values(icons))add(icon,fs.readFileSync('assets/'+icon))
   add('LICENSE.txt',fs.readFileSync('LICENSE','utf8').replace(/\r\n/g,'\n'))
   for(const name of ['content.css','ui.css','options.html','popup.html'])add(name,fs.readFileSync('src/'+name,'utf8').replace(/\r\n/g,'\n'))

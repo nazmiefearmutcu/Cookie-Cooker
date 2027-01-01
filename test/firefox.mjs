@@ -4,9 +4,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import assert from 'node:assert/strict'
 import {unzipSync} from 'fflate'
-const dir=path.resolve('test-results/1.0.2/firefox')
+const dir=path.resolve('test-results/firefox')
 fs.mkdirSync(dir,{recursive:true})
-for(const [name,bytes] of Object.entries(unzipSync(fs.readFileSync('dist/Cookie-Cooker-1.0.2-firefox.zip')))){
+for(const [name,bytes] of Object.entries(unzipSync(fs.readFileSync('dist/Cookie-Cooker-1.0.1-firefox.zip')))){
   fs.mkdirSync(path.dirname(path.join(dir,name)),{recursive:true})
   fs.writeFileSync(path.join(dir,name),bytes)
 }
@@ -34,9 +34,7 @@ try{
     noInput:true,noReload:true,args:['-headless'],startUrl:[origin+'/start'],
     artifactsDir:path.resolve('test-results')},{shouldExitProgram:false})
   release()
-  const deadline=Date.now()+30000
-  while(observed.size<2 && Date.now()<deadline)await new Promise(r=>setTimeout(r,250))
-  await new Promise(r=>setTimeout(r,3000))
+  await new Promise(r=>setTimeout(r,10500))
   assert.equal(loaded.size,4)
   console.log([...observed])
   assert.deepEqual(observed,new Set(['/result/one/declined','/result/custom/000']))
