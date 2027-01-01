@@ -1,6 +1,6 @@
 # Cookie Cooker privacy policy
 
-Version 1.0.1
+Versions 1.0.1 and 1.0.3
 
 Cookie Cooker reads page elements in HTTP and HTTPS documents, including embedded frames, to identify supported consent prompts and operate their controls. It reads the top-level host to apply site choices. When the extension acts, the site and its consent provider receive the choices through their normal controls and can store their own consent records.
 

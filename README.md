@@ -2,7 +2,7 @@
 
 # Cookie Cooker
 
-Cookie Cooker answers supported cookie prompts in Chrome, Microsoft Edge and Firefox. Choose which of six optional categories to allow once, then pause automation on any site or give it a separate set of preferences. All six categories start off. English and Turkish are built in.
+Cookie Cooker answers supported cookie prompts in Chrome, Microsoft Edge and Firefox. Choose which of six optional categories to allow once, then pause automation on any site or give it a separate set of preferences. All six categories start off. The interface starts in English, regardless of browser language. Select TR to switch to Turkish or EN to switch back. Your choice is saved in this browser.
 
 ![Cookie Cooker settings](store/settings-en.png)
 
@@ -19,13 +19,13 @@ Get the browser-specific ZIP from **Releases** and extract it. In Chrome open `c
 
 ## Türkçe
 
-Desteklenen çerez bildirimleri, seçtiğin kategorilere göre yanıtlanır. Başlangıçta isteğe bağlı altı kategori kapalıdır. Araç çubuğundan bir site için farklı seçimler yapabilir veya otomatik yanıtı duraklatabilirsin. Site istisnaları genel kategori ayarlarından önceliklidir. Değişiklikler sayfa yeniden yüklendiğinde uygulanır. Daha önce verilmiş izinleri değiştirmek için sitenin kendi gizlilik ayarlarını kullan.
+Arayüz ilk açılışta İngilizcedir. Türkçeye geçmek için TR düğmesine bas. Dil seçimin tarayıcında saklanır. Desteklenen çerez bildirimleri, seçtiğin kategorilere göre yanıtlanır. Başlangıçta isteğe bağlı altı kategori kapalıdır. Araç çubuğundan bir site için farklı seçimler yapabilir veya otomatik yanıtı duraklatabilirsin. Site istisnaları genel kategori ayarlarından önceliklidir. Değişiklikler sayfa yeniden yüklendiğinde uygulanır. Daha önce verilmiş izinleri değiştirmek için sitenin kendi gizlilik ayarlarını kullan.
 
 Chrome veya Edge için sürümler bölümündeki ilgili ZIP dosyasını çıkar. Uzantılar sayfasında geliştirici modunu açıp **Paketlenmemiş öğe yükle** ile manifest.json dosyasının bulunduğu klasörü seç. Firefox'ta imzasız paket yalnızca geçici olarak yüklenebilir.
 
 ## Build and test
 
-Tested on Windows x64 with Node.js 24.19.0 and npm 11.17.0. Install Node.js 24 LTS with npm from https://nodejs.org/en/download and extract the source archive. From its root, run the first two commands to build. The Firefox output is dist/Cookie-Cooker-1.0.1-firefox.zip. All subsequent commands are optional checks.
+Tested on Windows x64 with Node.js 24.19.0 and npm 11.17.0. Install Node.js 24 LTS with npm from https://nodejs.org/en/download and extract the source archive. From its root, run the first two commands to build. The Firefox output is dist/Cookie-Cooker-1.0.3-firefox.zip. All subsequent commands are optional checks.
 
 ```sh
 npm ci --ignore-scripts

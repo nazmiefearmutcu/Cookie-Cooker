@@ -11,4 +11,4 @@ export function site(url){
     return /^https?:$/.test(u.protocol)?u.host:''
   }catch{return ''}
 }
-export function language(s){return s.language || (chrome.i18n.getUILanguage().startsWith('tr')?'tr':'en')}
+export function language(s){return s.language==='tr'?'tr':'en'}

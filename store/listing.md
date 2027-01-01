@@ -9,26 +9,11 @@ Choose which optional cookies to allow. Cookie Cooker applies your choices to su
 - Manage preferences, analytics, device storage, content, advertising and other purposes separately.
 - Pause a site or use different choices for just that site.
 - See your local banner and click counts. Clear them whenever you like.
-- Use English or Turkish. Rules are bundled with the extension.
+- Start in English and switch to Turkish at any time. Rules are bundled with the extension.
 
 The toolbar check mark indicates interaction. Some banners may still need manual input. Websites control how they store and honor consent. Cookie Cooker does not remove previously saved consent.
 
 Independent project based on the MIT-licensed Consent-O-Matic engine and rules.
-
-## Türkçe
-
-Desteklenen çerez bildirimlerini tercihlerine göre otomatik yanıtla. Her site için ayrı seçim yap.
-
-Cookie Cooker, ayarlar paneli açmayı gerektirenler dahil desteklediği bildirimlerde seçimlerini uygular. Başlangıçta isteğe bağlı bütün kategoriler kapalıdır.
-
-- Site tercihleri, analiz, cihazda veri saklama, içerik, reklam ve diğer amaçları ayrı yönet.
-- Dilediğin sitede otomatik yanıtı duraklat veya yalnızca o siteye özel seçimler yap.
-- Bildirim ve tıklama sayılarını gör, istediğinde sıfırla.
-- Türkçe veya İngilizce kullan. Kurallar eklentinin içindedir.
-
-Araç çubuğundaki onay işareti, bildirimle etkileşime geçildiğini gösterir. Bazı sitelerde elle seçim yapmak gerekebilir. Verilen izinleri site kaydeder ve uygular. Cookie Cooker daha önce kaydedilmiş izinleri silmez.
-
-MIT lisanslı Consent-O-Matic motorunu ve kurallarını kullanan bağımsız bir projedir.
 
 ## Reviewer information
 
