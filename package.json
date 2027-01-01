@@ -1,0 +1,19 @@
+{
+  "name": "cookie-cooker",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test/chromium.cjs",
+    "test:firefox": "node test/firefox.mjs",
+    "test:edge": "node test/chromium.cjs edge",
+    "lint": "web-ext lint -s dist/firefox"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.2",
+    "playwright": "1.66.1",
+    "web-ext": "10.10.0"
+  }
+}

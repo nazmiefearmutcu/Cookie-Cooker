@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Cookie Cooker fixture</title>
+<body><main id="root"></main><output id="result">waiting</output>
+<script>
+const name=location.search.slice(1)
+const finish=text=>{
+  document.getElementById('result').textContent=text
+  document.getElementById('root').replaceChildren()
+  if(location.port)fetch('/result/'+name+'/'+text)
+}
+function populate(){
+  const root=document.getElementById('root')
+  if(name==='unsafe'){
+    root.innerHTML='<div id="CybotCookiebotDialog"><button id="CybotCookiebotDialogBodyButtonAccept">Tümünü kabul et</button></div>'
+    root.querySelector('button').onclick=()=>finish('accepted')
+  }else if(name==='custom'){
+    root.innerHTML='<div id="CybotCookiebotDialog"><input type="checkbox" name="preferences" checked><input type="checkbox" name="statistics"><input type="checkbox" name="marketing" checked><button id="CybotCookiebotDialogBodyButtonAcceptSelected">Save choices</button></div>'
+    root.querySelector('button').onclick=()=>finish([...root.querySelectorAll('input')].map(i=>Number(i.checked)).join(''))
+  }else if(name==='frame'){
+    root.innerHTML='<iframe src="?one"></iframe>'
+  }else{
+    const [box,button]=({
+      one:['id="onetrust-banner-sdk"','id="onetrust-reject-all-handler"'],
+      bot:['id="CybotCookiebotDialog"','id="CybotCookiebotDialogBodyButtonDecline"'],
+      yes:['class="cky-consent-container"','class="cky-btn-reject"'],
+      didomi:['id="didomi-host"','id="didomi-notice-disagree-button"'],
+      klaro:['id="klaro"','class="cm-btn-decline"'],
+      amazon:['id="sp-cc"','id="sp-cc-rejectall-link"']
+    })[name]||['','']
+    root.innerHTML='<div '+box+'><div class="cookie-notice"><button '+button+'>Decline</button><button>Accept all</button></div></div>'
+    root.querySelector('button').onclick=()=>finish('declined')
+    root.querySelector('button:last-child').onclick=()=>finish('accepted')
+  }
+}
+setTimeout(populate,300)
+</script></body></html>

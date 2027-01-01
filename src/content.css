@@ -1,0 +1,6 @@
+.CookieCooker-CMP-Hider {opacity:0!important}
+.CookieCooker-Progress-Dialog-Modal{position:fixed!important;bottom:12px!important;right:12px!important;z-index:2147483646!important}
+.CookieCooker-Progress-Dialog{background:#332044!important;border-radius:12px!important;padding:12px 16px!important;box-shadow:0 4px 15px #25103130!important;overflow:hidden!important;position:relative!important;cursor:pointer!important}
+.CookieCooker-Progress-Dialog p{margin:0!important;color:white!important;font:600 13px/1.5 "Segoe UI",sans-serif!important}
+.CookieCooker-Progress-Dialog:after{position:absolute;bottom:0;left:0;height:3px;width:calc(var(--progress)*100%);background:#ffbb51;content:""}
+.CookieCooker-Progress-Complete{display:none!important}
